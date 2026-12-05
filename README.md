@@ -42,23 +42,6 @@ else:
     print(r.json()["error"])
 ```
 
-## Sequence diagram
-
-```mermaid
-sequenceDiagram
-    participant Caller as Calling program
-    participant API as One Rep Max Calculator
-
-    Caller->>API: POST /one-rep-max {"weight": 200, "reps": 5}
-    alt valid request
-        API-->>Caller: 200 {"one_rep_max": 233.3}
-    else invalid request
-        API-->>Caller: 400 {"error": "..."}
-    end
-    Caller->>API: POST /training-weights {"one_rep_max": 200, "percentages": [70, 80, 90]}
-    API-->>Caller: 200 {"weights": [140.0, 160.0, 180.0]}
-```
-
 ## Tests
 
 ```
